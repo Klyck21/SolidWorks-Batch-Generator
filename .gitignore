@@ -1,0 +1,19 @@
+# 本地构建与演示产物
+*.exe
+*.sldprt
+*.SLDPRT
+.vs/
+_logs/
+生成件/
+bin/
+obj/
+build/
+publish/
+*.user
+*.suo
+*.pdb
+*.log
+
+# 本地/便携复制的 SOLIDWORKS Interop DLL
+SolidWorks.Interop.sldworks.dll
+SolidWorks.Interop.swconst.dll

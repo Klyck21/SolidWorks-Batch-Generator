@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <Authors>Klyck21</Authors>
+    <Product>SOLIDWORKS Batch Generator</Product>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+    <AssemblyName>SolidWorksTemplateBatchGenerator</AssemblyName>
+    <RootNamespace>SolidWorksTemplateBatchGenerator</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="SolidWorks.Interop.sldworks">
+      <HintPath>$(SolidWorksInteropDir)\SolidWorks.Interop.sldworks.dll</HintPath>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="SolidWorks.Interop.swconst">
+      <HintPath>$(SolidWorksInteropDir)\SolidWorks.Interop.swconst.dll</HintPath>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ValidateSolidWorksInterop" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(SolidWorksInteropDir)' == ''" Text="未指定 SolidWorksInteropDir。请使用 -p:SolidWorksInteropDir=&lt;SolidWorks安装目录&gt;。" />
+    <Error Condition="!Exists('$(SolidWorksInteropDir)\SolidWorks.Interop.sldworks.dll')" Text="找不到 $(SolidWorksInteropDir)\SolidWorks.Interop.sldworks.dll。请指定包含两份 Interop DLL 的安装目录。" />
+    <Error Condition="!Exists('$(SolidWorksInteropDir)\SolidWorks.Interop.swconst.dll')" Text="找不到 $(SolidWorksInteropDir)\SolidWorks.Interop.swconst.dll。请指定包含两份 Interop DLL 的安装目录。" />
+  </Target>
+
+</Project>
